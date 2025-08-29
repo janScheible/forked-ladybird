@@ -78,7 +78,8 @@ void DisplayListRecorder::fill_path(FillPathParams params)
         .opacity = params.opacity,
         .paint_style_or_color = params.paint_style_or_color,
         .winding_rule = params.winding_rule,
-        .should_anti_alias = params.should_anti_alias });
+        .should_anti_alias = params.should_anti_alias,
+        .style = params.style });
 }
 
 void DisplayListRecorder::stroke_path(StrokePathParams params)

@@ -655,6 +655,17 @@ void DisplayListPlayerSkia::fill_path(FillPath const& command)
         paint.setColor(to_skia_color(color));
     }
     paint.setAntiAlias(command.should_anti_alias == ShouldAntiAlias::Yes);
+
+    if (command.style == Gfx::LineStyle::Dashed) {
+        paint.setStyle(SkPaint::kStroke_Style);
+        SkScalar intervals[] = {5, 5};
+        paint.setPathEffect(SkDashPathEffect::Make(intervals, 2, 0));
+    } else if (command.style == Gfx::LineStyle::Dotted) {
+        paint.setStyle(SkPaint::kStroke_Style);
+        SkScalar intervals[] = {1, 5};
+        paint.setPathEffect(SkDashPathEffect::Make(intervals, 2, 0));
+    }
+
     surface().canvas().drawPath(path, paint);
 }
 

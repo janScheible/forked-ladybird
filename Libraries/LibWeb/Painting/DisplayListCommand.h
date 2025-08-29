@@ -219,6 +219,7 @@ struct FillPath {
     PaintStyleOrColor paint_style_or_color;
     Gfx::WindingRule winding_rule;
     ShouldAntiAlias should_anti_alias { ShouldAntiAlias::Yes };
+    Gfx::LineStyle style;
 
     [[nodiscard]] Gfx::IntRect bounding_rect() const { return path_bounding_rect; }
 

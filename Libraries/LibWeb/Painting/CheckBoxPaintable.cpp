@@ -102,7 +102,7 @@ void CheckBoxPaintable::paint(DisplayListRecordingContext& context, PaintPhase p
             tick_color = shade(tick_color, 0.5f);
         auto path = check_mark_path(checkbox_rect);
         path.offset(checkbox_rect.location().to_type<float>());
-        context.display_list_recorder().fill_path({ .path = move(path), .paint_style_or_color = tick_color });
+        context.display_list_recorder().fill_path({ .path = move(path), .paint_style_or_color = tick_color, .style = Gfx::LineStyle::Solid });
     } else {
         auto background_color = input_colors.background_color(enabled);
         auto border_thickness = max(1, checkbox_rect.width() / 10);

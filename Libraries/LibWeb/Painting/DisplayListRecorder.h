@@ -48,6 +48,7 @@ public:
         PaintStyleOrColor paint_style_or_color;
         Gfx::WindingRule winding_rule = Gfx::WindingRule::EvenOdd;
         ShouldAntiAlias should_anti_alias { ShouldAntiAlias::Yes };
+        Gfx::LineStyle style;
     };
     void fill_path(FillPathParams params);
 

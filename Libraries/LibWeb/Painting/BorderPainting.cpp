@@ -204,47 +204,6 @@ void paint_border(DisplayListRecorder& painter, BorderEdge edge, DevicePixelRect
         DevicePixelPoint p2;
     };
 
-    auto points_for_edge = [](BorderEdge edge, DevicePixelRect const& rect) -> Points {
-        switch (edge) {
-        case BorderEdge::Top:
-            return { rect.top_left(), rect.top_right().moved_left(1) };
-        case BorderEdge::Right:
-            return { rect.top_right().moved_left(1), rect.bottom_right().translated(-1) };
-        case BorderEdge::Bottom:
-            return { rect.bottom_left().moved_up(1), rect.bottom_right().translated(-1) };
-        default: // Edge::Left
-            return { rect.top_left(), rect.bottom_left().moved_up(1) };
-        }
-    };
-
-    if (gfx_line_style != Gfx::LineStyle::Solid) {
-        auto [p1, p2] = points_for_edge(edge, rect);
-        switch (edge) {
-        case BorderEdge::Top:
-            p1.translate_by(border_data.width / 2, border_data.width / 2);
-            p2.translate_by(-border_data.width / 2, border_data.width / 2);
-            break;
-        case BorderEdge::Right:
-            p1.translate_by(-border_data.width / 2, border_data.width / 2);
-            p2.translate_by(-border_data.width / 2, -border_data.width / 2);
-            break;
-        case BorderEdge::Bottom:
-            p1.translate_by(border_data.width / 2, -border_data.width / 2);
-            p2.translate_by(-border_data.width / 2, -border_data.width / 2);
-            break;
-        case BorderEdge::Left:
-            p1.translate_by(border_data.width / 2, border_data.width / 2);
-            p2.translate_by(border_data.width / 2, -border_data.width / 2);
-            break;
-        }
-        if (border_style == CSS::LineStyle::Dotted) {
-            painter.draw_line(p1.to_type<int>(), p2.to_type<int>(), color, border_data.width.value(), gfx_line_style);
-            return;
-        }
-        painter.draw_line(p1.to_type<int>(), p2.to_type<int>(), color, border_data.width.value(), gfx_line_style);
-        return;
-    }
-
     auto draw_border = [&](Vector<Gfx::FloatPoint> const& points, bool joined_corner_has_inner_corner, bool opposite_joined_corner_has_inner_corner, Gfx::FloatSize joined_inner_corner_offset, Gfx::FloatSize opposite_joined_inner_corner_offset, bool ready_to_draw) {
         int current = 0;
         path.move_to(points[current++]);
@@ -283,7 +242,7 @@ void paint_border(DisplayListRecorder& painter, BorderEdge edge, DevicePixelRect
         // If joined borders have the same color, combine them to draw together.
         if (ready_to_draw) {
             path.close_all_subpaths();
-            painter.fill_path({ .path = path, .paint_style_or_color = color, .winding_rule = Gfx::WindingRule::EvenOdd });
+            painter.fill_path({ .path = path, .paint_style_or_color = color, .winding_rule = Gfx::WindingRule::EvenOdd, .style = gfx_line_style });
             path.clear();
         }
     };
